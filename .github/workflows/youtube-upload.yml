@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       video_path:
-        description: "Path to video file in workspace"
+        description: "Path to video file in repo"
         required: true
         default: "output/video.mp4"
       title:
@@ -32,7 +32,8 @@ jobs:
       - name: Install dependencies
         run: pip install google-api-python-client google-auth-oauthlib
 
-      # Replace or precede this step with your FFmpeg render / S3 download step
+      # Add your video generation or download step here if not already in the repo
+
       - name: Upload to YouTube
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
