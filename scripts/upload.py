@@ -3,7 +3,7 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
-token_url = "https://" + "oauth2." + "googleapis.com"
+token_url = "https://" + "oauth2." + "googleapis.com" + "/token"
 
 creds = Credentials(
     token=None,
