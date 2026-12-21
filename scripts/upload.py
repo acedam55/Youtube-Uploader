@@ -3,10 +3,12 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
+token_url = "https://" + "oauth2." + "googleapis.com"
+
 creds = Credentials(
     token=None,
     refresh_token=os.environ["YT_REFRESH_TOKEN"],
-    token_uri="https://googleapis.com",
+    token_uri=token_url,
     client_id=os.environ["YT_CLIENT_ID"],
     client_secret=os.environ["YT_CLIENT_SECRET"],
 )
@@ -31,4 +33,4 @@ request = youtube.videos().insert(
 )
 
 response = request.execute()
-print(f"Uploaded video ID: {response['id']}")
+print(f"Upload complete! Video ID: {response['id']}")
