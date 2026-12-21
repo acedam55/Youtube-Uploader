@@ -1,0 +1,45 @@
+name: Upload Video to YouTube
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_path:
+        description: "Path to video file in workspace"
+        required: true
+        default: "output/video.mp4"
+      title:
+        description: "Video title"
+        required: true
+      description:
+        description: "Video description"
+        required: false
+        default: ""
+      privacy:
+        description: "Privacy status (private, unlisted, public)"
+        required: true
+        default: "private"
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install google-api-python-client google-auth-oauthlib
+
+      # Replace or precede this step with your FFmpeg render / S3 download step
+      - name: Upload to YouTube
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          VIDEO_PATH: ${{ inputs.video_path }}
+          VIDEO_TITLE: ${{ inputs.title }}
+          VIDEO_DESCRIPTION: ${{ inputs.description }}
+          PRIVACY_STATUS: ${{ inputs.privacy }}
+        run: python scripts/upload.py
